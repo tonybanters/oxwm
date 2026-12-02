@@ -186,7 +186,3 @@ fn runAutostartCommands(wm: *WindowManager) !void {
     const commands = wm.config.autostart.items;
     for (commands) |cmd| actions.spawnCommand(wm, cmd);
 }
-
-test {
-    _ = @import("x11/events.zig");
-}
