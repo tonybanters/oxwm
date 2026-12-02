@@ -1,12 +1,4 @@
-pub const c = @cImport({
-    @cInclude("X11/Xlib.h");
-    @cInclude("X11/Xutil.h");
-    @cInclude("X11/Xatom.h");
-    @cInclude("X11/cursorfont.h");
-    @cInclude("X11/keysym.h");
-    @cInclude("X11/extensions/Xinerama.h");
-    @cInclude("X11/Xft/Xft.h");
-});
+pub const c = @import("c_x11");
 
 pub const Display = c.Display;
 pub const Window = c.Window;

@@ -3,10 +3,7 @@ const build_options = @import("build_options");
 
 pub const enabled = build_options.gestures;
 
-const c = if (enabled) @cImport({
-    @cInclude("libinput.h");
-    @cInclude("libudev.h");
-}) else struct {};
+const c = @import("c_libinput");
 
 extern "c" fn open(path: [*:0]const u8, flags: c_int, ...) c_int;
 extern "c" fn close(fd: c_int) c_int;
