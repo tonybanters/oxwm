@@ -1,8 +1,8 @@
 .{
     .name = .oxwm,
-    .version = "0.13.0",
+    .version = "0.14.0",
     .fingerprint = 0x4b9ef3753914924d, // Changing this has security and trust implications.
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .lua = .{
             .url = "https://www.lua.org/ftp/lua-5.4.8.tar.gz",
