@@ -53,8 +53,11 @@ cd oxwm
 # Enter the development environment
 nix develop
 
-# Build and test
+# Build 
 zig build -Doptimize=ReleaseSmall
+
+# install (optional)
+zig build -Doptimize=ReleaseSmall --prefix /usr
 ```
 
 ### Arch Linux
@@ -191,8 +194,7 @@ When contributing to OXWM:
 
 1. Never commit your personal `~/.config/oxwm/config.lua`
 2. Only modify `templates/config.lua` if adding new configuration options
-3. Test your changes with `zig build xephyr` using Xephyr or `zig build xwayland` using Xwayland
-4. Document any new features or keybindings
+3. Document any new features or keybindings
 
 ## Key Bindings
 
@@ -268,29 +270,6 @@ Default keybindings (fully customizable in `~/.config/oxwm/config.lua`):
 - **Persistent State**
   - Window tags persist across WM restarts
   - Uses X11 properties for state storage
-
-## Testing with Xephyr
-
-Test OXWM in a nested X server without affecting your current session:
-
-```sh
-zig build xephyr
-```
-
-This starts Xephyr on display :2 and launches OXWM inside it.
-
-For multi-monitor testing:
-
-```sh
-zig build xephyr-multi
-```
-
-Or manually:
-
-```sh
-Xephyr -screen 1280x800 :2 &
-DISPLAY=:2 zig build run
-```
 
 ## License
 

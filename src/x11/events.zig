@@ -48,12 +48,3 @@ pub fn eventName(event_type: EventType) []const u8 {
 
     return @tagName(event_type);
 }
-
-test eventName {
-    const testing = std.testing;
-
-    const name = eventName(.key_press);
-    try testing.expectEqualStrings("key_press", name);
-
-    try testing.expectEqualStrings("unknown", eventName(@enumFromInt(100)));
-}

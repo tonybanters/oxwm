@@ -2,7 +2,7 @@
   lib,
   stdenv,
   callPackage,
-  zig_0_16,
+  zig_0_17,
   pkg-config,
   libx11,
   libxft,
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   deps = callPackage ./build.zig.zon.nix {};
 
-  nativeBuildInputs = [zig_0_16.hook pkg-config];
+  nativeBuildInputs = [zig_0_17.hook pkg-config];
 
   buildInputs = [
     libx11
